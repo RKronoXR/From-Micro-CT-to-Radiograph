@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Micro-CT to Radiograph | ACTA AI-Lab</title>
+  <meta name="description" content="Rotate a micro-CT scan and compare real dental radiographs with simulated projections of the same tooth. Explore the software, data and study from ACTA.">
+  <meta name="author" content="Ricardo Gonzalez Valenzuela">
+  <meta name="theme-color" content="#040b4a">
+  <link rel="icon" href="media/favicon.png">
+  <link rel="stylesheet" href="page.css">
+  <script defer src="mesh.js"></script>
+  <script defer src="rotate.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview" data-nl="Ga naar de inhoud">Skip to content</a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4Q16 3 14 3H5Q3 3 3 5V14Q3 16 5 16"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+  <a class="brand" href="#overview" data-home="home"><img src="media/acta-ai-lab-blue.webp" alt="ACTA AI-Lab"></a>
+  <nav id="menu" aria-label="Main navigation" data-label="Hoofdnavigatie">
+    <a href="#overview" data-home="home">Home</a>
+    <a href="#explore" data-home="projects" data-nl="Voorbeelden">Examples</a>
+    <a href="#study" data-home="publications" data-nl="Publicatie">Publication</a>
+    <a href="https://acta.nl/en" id="acta">ACTA.nl <svg><use href="#out"/></svg></a>
+  </nav>
+  <div class="languages" role="group" aria-label="Language" data-label="Taal">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+    <button lang="en" aria-label="English" data-locale="en" aria-pressed="true">EN</button>
+    <button lang="nl" aria-label="Nederlands" data-locale="nl" aria-pressed="false">NL</button>
+  </div>
+  <button id="hamburger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/><path d="M4 4l16 16M20 4 4 20"/></svg></button>
+</div></header>
+<main>
+<section id="overview">
+ <div class="wrap hero">
+  <div class="intro">
+   <div class="kicker"><a href="#study" data-home="projects"><svg><use href="#down"/></svg><span data-nl="Onderzoek">Research</span></a><span>/</span><span data-nl="Orale radiologie">Oral radiology</span></div>
+   <h1 data-nl="Van micro-CT naar röntgenfoto">From Micro-CT to Radiograph</h1>
+   <p data-nl="Waar op een röntgenfoto zie je een cariëslaesie die in een 3D-scan is gemarkeerd?">Where does a caries lesion marked in a 3D scan appear on a dental radiograph?</p>
+   <div class="actions">
+    <a class="btn" href="#explore"><span data-nl="Bekijk de beelden">Explore the images</span><svg><use href="#down"/></svg></a>
+    <a class="btn clear" href="https://github.com/RKronoXR/From-Micro-CT-to-Radiograph"><span data-nl="Code op GitHub">View on GitHub</span><svg><use href="#out"/></svg></a>
+   </div>
+  </div>
+  <div class="model">
+   <div class="scene">
+    <svg class="rays" viewBox="0 0 640 420" aria-hidden="true">
+     <defs>
+      <linearGradient id="l"><stop stop-color="#34bafe" stop-opacity="0"/><stop offset=".68" stop-color="#40d5ff" stop-opacity=".21"/><stop offset="1" stop-color="#77ceff" stop-opacity=".02"/></linearGradient>
+      <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M0 19V0H19" fill="none" stroke="#81d3ff" stroke-width=".85" opacity=".42"/></pattern>
+      <radialGradient id="halo"><stop stop-color="#61d6ff" stop-opacity=".47"/><stop offset="1" stop-color="#068cf5" stop-opacity="0"/></radialGradient>
+     </defs>
+     <ellipse cx="165" cy="210" rx="164" ry="209" fill="url(#halo)"/>
+     <path d="M11 193 521 23V385Z" fill="url(#l)"/>
+     <g fill="none" stroke="#7ee2ff" stroke-width="1">
+      <path d="M11 193 521 33M11 193 521 385" opacity=".72"/>
+      <path d="M11 193 521 61M11 193 521 144M11 193 521 262M11 193 521 341" opacity=".54" stroke-dasharray="6 6"/>
+      <path d="M11 193H520" opacity=".6" stroke-dasharray="2 7"/>
+      <ellipse cx="165" cy="366" rx="121" ry="23" opacity=".65" stroke-dasharray="5 6"/>
+      <path d="M49 373Q126 405 263 380l-9-3m9 3-7 6" stroke-width="1.7"/>
+     </g>
+     <circle cx="11" cy="193" r="4" fill="#b3faff"/>
+     <g transform="translate(375 47) skewY(-6)"><rect width="214" height="335" rx="9" stroke="#68d8ff" fill="#1671d4" fill-opacity=".29"/><rect width="214" height="335" rx="9" fill="url(#grid)"/></g>
+    </svg>
+    <canvas id="surface" width="460" height="622" tabindex="0" role="slider" aria-label="Rotate the 3D micro-CT surface of tooth 015" data-label="Draai het 3D-model van element 015" aria-valuemin="0" aria-valuemax="360" aria-valuenow="20"></canvas>
+    <div class="film"><img src="media/015-rx.webp" alt="015"><img class="pink" src="media/015-mask.png" alt=""></div>
+    <span class="tag volume">3D · Micro-CT</span><span class="tag detector" data-nl="2D · Röntgenfoto">2D · Radiograph</span>
+   </div>
+   <div class="spin">
+    <button id="rotate" aria-pressed="false" aria-label="Automatic rotation" data-label="Automatisch draaien">
+     <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/><path d="M6 4l13 8-13 8Z" fill="currentColor"/></svg>
+    </button>
+    <span data-nl="Sleep om te draaien">Drag to rotate</span>
+    <button id="align"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg><span data-nl="Uitlijnen">Align to X-ray</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="sub"><div class="wrap" id="jump">
+ <a href="#overview" data-nl="Overzicht" aria-current="location">Overview</a>
+ <a href="#explore" data-nl="Beelden bekijken">Image explorer</a>
+ <a href="#method" data-nl="Methode">Method</a>
+ <a href="#code" data-nl="Code en data">Code &amp; data</a>
+ <a href="#study" data-nl="Publicatie">Publication</a>
+</div>
+<div class="wrap mobile-nav"><label for="jump-menu" data-nl="Op deze pagina">On this page</label><select id="jump-menu"></select></div>
+</div>
+<section id="explore" class="wrap space">
+ <div class="explorer">
+  <div class="controls">
+   <h2 data-nl="Bekijk de projectie">Explore the projection</h2>
+   <p data-nl="Kies een element uit ACTA-DIRECT v1. Sleep de scheidingslijn om de echte röntgenfoto te vergelijken met de projectie van de micro-CT-scan.">Choose a tooth from ACTA-DIRECT v1. Drag the divider to compare the original radiograph with the projection computed from the micro-CT scan.</p>
+   <h3 data-nl="Element">Tooth</h3>
+   <div class="options" id="cases" role="group" aria-label="Tooth" data-label="Element">
+    <button aria-pressed="true">015</button><button aria-pressed="false">131</button><button aria-pressed="false">047</button><button aria-pressed="false">108</button>
+   </div>
+   <label class="switch"><input id="overlay" type="checkbox" checked><i></i><span data-nl="Toon de laesiemaskers">Show lesion masks</span></label>
+   <div class="detail" aria-live="polite">
+    <div class="thumb"><img id="slice" src="media/015-slice.webp" alt=""><img id="section" class="mask" src="media/015-section.png" alt=""></div>
+    <div><strong id="slice-info"></strong><p id="context"></p></div>
+   </div>
+  </div>
+  <figure>
+   <div class="viewer">
+    <div class="legend"><span data-nl="Röntgenfoto">Radiograph</span><span data-nl="Projectie">Projection</span></div>
+    <div id="compare" style="--cut:50%">
+     <img id="drr" src="media/015-drr.webp" alt="DRR">
+     <img id="rx" src="media/015-rx.webp" alt="Radiograph" data-alt="Röntgenfoto">
+     <img id="mask" class="mask" src="media/015-mask.png" alt="">
+     <div id="divider"><span><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+     <input type="range" id="cut" min="0" max="100" value="50" aria-label="Radiograph share" data-label="Aandeel röntgenfoto">
+    </div>
+    <div class="stats"><span id="tooth"></span><span id="ncc"></span><button id="reset" data-nl="Herstel">Reset</button></div>
+   </div>
+   <figcaption data-nl="Roze toont de annotatie op één doorsnede en de projectie van het volledige 3D-masker op de röntgenfoto.">Pink shows the annotation on one slice and the projection of the complete 3D mask on the radiograph.</figcaption>
+  </figure>
+ </div>
+</section>
+<section id="method" class="band">
+ <div class="wrap space">
+  <h2 data-nl="Van 3D-annotatie naar 2D-masker">From 3D annotation to 2D mask</h2>
+  <div class="steps">
+   <div><b>01</b><h3 data-nl="Simuleer röntgenopnamen">Simulate X-ray views</h3>
+    <p data-nl="De software berekent voor één micro-CT-scan hoe het element er vanuit 432 verschillende richtingen uit zou zien op een röntgenfoto.">Starting with one micro-CT scan, the software simulates how the tooth would look on a radiograph from 432 initial orientations.</p></div>
+   <div><b>02</b><h3 data-nl="Lijn het element uit">Align the tooth</h3>
+    <p data-nl="De echte röntgenfoto blijft op zijn plaats. De software verfijnt de hoek, positie en schaal aan de hand van de tandstructuren. Het laesiemasker speelt hierbij geen rol.">The acquired radiograph stays fixed. The software refines the angle, position and scale using tooth anatomy alone. The lesion mask plays no part in this step.</p></div>
+   <div><b>03</b><h3 data-nl="Projecteer de laesie">Project the lesion</h3>
+    <p data-nl="De software volgt de stralen door het 3D-masker. Een pixel wordt gemarkeerd als de straal door het midden van die pixel een geannoteerde voxel doorkruist.">With the tooth aligned, the software traces rays through the 3D annotation. It marks each detector pixel whose centre ray crosses a labelled voxel.</p></div>
+  </div>
+  <div class="note"><h3 data-nl="Waarom visuele controle nodig is">Why review matters</h3>
+   <p data-nl="Bij element 108 leken twee projecties bijna even sterk op de röntgenfoto (NCC ≈ 0,967). Toch overlapten hun laesiemaskers maar gedeeltelijk (Dice 0,364). Alleen de beeldgelijkenis zegt dus te weinig over de locatie van een laesie.">For tooth 108, two projections matched the radiograph almost equally well (NCC ≈ 0.967). Yet their lesion masks overlapped only partially (Dice 0.364). Image similarity alone cannot establish the location of a lesion.</p>
+   <a class="link" id="see108" href="#explore"><span data-nl="Bekijk element 108">Inspect tooth 108</span><svg class="up"><use href="#down"/></svg></a>
+  </div>
+ </div>
+</section>
+<section class="wrap space columns" id="code">
+ <div>
+  <h2 data-nl="Voer de code uit">Run the code</h2>
+  <p data-nl="Download de software en open de projectmap in een terminal. Probeer het synthetische voorbeeld in een lege Python-omgeving (3.10 of hoger).">Download the software and open the project folder in a terminal. Try the synthetic example in a fresh Python environment (3.10 or later).</p>
+  <div class="terminal"><pre id="commands">python -m pip install -e .
+acta-drr demo --device cpu --out runs/demo</pre><button data-copy="commands" aria-label="Copy commands" data-label="Kopieer opdrachten"><svg><use href="#copy"/></svg></button></div>
+  <p data-nl="Open daarna runs/demo/index.html in een browser om het resultaat te bekijken.">Then open runs/demo/index.html in a browser to inspect the result.</p>
+  <div class="actions"><a class="btn blue" href="https://github.com/RKronoXR/From-Micro-CT-to-Radiograph/archive/refs/heads/main.zip"><span data-nl="Download code">Download code</span><svg><use href="#down"/></svg></a><a class="link" href="https://github.com/RKronoXR/From-Micro-CT-to-Radiograph#quick-start"><span data-nl="Handleiding">Full instructions</span><svg><use href="#out"/></svg></a></div>
+ </div>
+ <div>
+  <h2 data-nl="Test met ACTA-DIRECT">Try ACTA-DIRECT</h2>
+  <p data-nl="Kies een micro-CT-scan, de bijbehorende 3D-annotatie en een opname van het hele element. De voorbeelden op deze pagina komen uit versie 1.">Choose a micro-CT scan, its 3D annotation and a radiograph of the entire tooth. The cases on this page come from version 1.</p>
+  <a class="dataset" href="https://doi.org/10.48338/VU01-WK8SQN"><b>ACTA-DIRECT v1</b><span data-nl="179 elementen · 1 opname per element">179 teeth · 1 view per tooth</span><svg><use href="#out"/></svg></a>
+  <a class="dataset" href="https://doi.org/10.48338/VU01-H5ALYJ"><b>ACTA-DIRECT v2</b><span data-nl="227 elementen · 5 opnamen per element">227 teeth · 5 views per tooth</span><svg><use href="#out"/></svg></a>
+  <a class="link" href="https://github.com/RKronoXR/From-Micro-CT-to-Radiograph/blob/main/docs/validation.md"><span data-nl="Resultaten van 179 registraties">Results for 179 registrations</span><svg><use href="#out"/></svg></a>
+ </div>
+</section>
+<section id="study" class="band">
+ <div class="wrap space columns">
+  <div>
+   <h2 data-nl="Oorspronkelijke publicatie">Original publication</h2>
+   <p id="citation" lang="en">Gonzalez-Valenzuela RE, Vu QTD, Mettes P, Loos BG, Marquering H, Berkhout E. <strong>Microtomography to traditional dental radiograph: projecting 3-dimensional initial proximal caries lesion annotations for enhanced radiographic delineation.</strong> Dentomaxillofacial Radiology. 2025, 54(4), 320–328. https://doi.org/10.1093/dmfr/twae058</p>
+   <div class="actions"><a class="btn blue" href="https://doi.org/10.1093/dmfr/twae058"><span data-nl="Lees de publicatie">Read the study</span><svg><use href="#out"/></svg></a>
+   <button class="link" data-copy="citation"><svg><use href="#copy"/></svg><span data-nl="Kopieer referentie">Copy citation</span></button></div>
+  </div>
+  <div>
+   <h2 data-nl="Bronnen en contact">Credits &amp; contact</h2>
+   <p><strong>Ricardo E. Gonzalez Valenzuela</strong><br><span data-nl="Afdeling Orale Radiologie, ACTA">Department of Oral Radiology, ACTA</span></p>
+   <a class="link" href="mailto:r.e.gonzalezvalenzuela@acta.nl">r.e.gonzalezvalenzuela@acta.nl</a>
+   <p class="fine"><span data-nl="Beelden uit ACTA-DIRECT v1 van Ricardo Eugenio Gonzalez Valenzuela, Vrije Universiteit Amsterdam (2024). Bewerkingen omvatten de 3D-reconstructie, uitsneden, contrastaanpassingen, projecties en maskers.">Images from ACTA-DIRECT v1 by Ricardo Eugenio Gonzalez Valenzuela, Vrije Universiteit Amsterdam (2024). Adaptations include surface reconstruction, cropping, contrast adjustment, projection and overlays.</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+   <p class="fine" data-nl="De voorbeelden tonen een nieuwe implementatie voor onderzoek. De getoonde laesielocaties vereisen onafhankelijke beoordeling.">The examples use a new research implementation. The projected lesion locations require independent review.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">
+ <a class="brand" href="#overview" data-home="home"><img src="media/acta-ai-lab-white.webp" alt="ACTA AI-Lab"></a>
+ <p data-nl="ACTA is een samenwerkingsverband van de Faculteiten der Tandheelkunde van de Universiteit van Amsterdam en de Vrije Universiteit Amsterdam.">ACTA is a joint venture between the Faculty of Dentistry of the University of Amsterdam and the Faculty of Dentistry of the VU Amsterdam.</p>
+ <a class="top" href="#overview" aria-label="Back to top" data-label="Naar boven"><svg class="up"><use href="#down"/></svg></a>
+</div></footer>
+<div role="status" id="notice"></div>
+</body></html>
