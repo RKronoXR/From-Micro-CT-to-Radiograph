@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acta-drr"
+dynamic = ["version"]
+description = "Fit ACTA-DIRECT micro-CT projections to single-tooth dental radiographs"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "Ricardo Gonzalez Valenzuela"}]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "nibabel>=5.2",
+  "Pillow>=10",
+  "torch>=2.3",
+]
+
+[project.urls]
+Repository = "https://github.com/RKronoXR/From-Micro-CT-to-Radiograph"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+acta-drr = "acta_drr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "acta_drr.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B"]
