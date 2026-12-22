@@ -2,6 +2,12 @@
 
 **Where does a lesion marked in a 3D scan fall on a 2D dental radiograph?** ACTA-DRR estimates the viewing geometry of an extracted tooth, then projects its micro-CT annotation onto the original radiograph's pixel grid.
 
+![Tooth 015. Left, a micro-CT surface reconstruction and axial slice 238. Centre, the 2D radiograph projected from the scan. Right, the actual radiograph of the same tooth.](docs/media/tooth-015.png)
+
+**One tooth, three views.** The first panel shows a surface reconstructed from the micro-CT volume and one of its 300 axial slices. The middle panel is a digitally reconstructed radiograph (DRR) computed from the full volume at the fitted angle. The right panel shows the real radiograph used for alignment. Both 2D images share the same crop and scale. The lesion overlays are off so you can compare the crown, pulp chamber and roots.
+
+*Source: [ACTA-DIRECT v1](https://doi.org/10.48338/VU01-WK8SQN), tooth 015, Ricardo Eugenio Gonzalez Valenzuela, Vrije Universiteit Amsterdam (2024), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Surface rendering, projection, cropping and contrast adjustment for display.*
+
 The radiograph stays fixed. The software simulates X-ray views of the scan, measures how well each view matches the radiograph and refines the best candidates. It uses the lesion mask only after registration. No training data, model weights, landmarks or manual radiograph labels are required.
 
 [Quick start](#quick-start) · [ACTA-DIRECT v1 and v2](#acta-direct-datasets) · [Review a result](#review-a-result) · [Geometry](docs/method.md) · [Validation](docs/validation.md)
@@ -69,6 +75,16 @@ Open `runs/v1/index.html`. If your network blocks the Yoda download endpoint, us
 | `data/v1/3_Radiographs/131.tif` | Fixed grayscale radiograph |
 
 For a subset, use the same selection in all three commands, for example `--ids 1,3-5`. For all 179 cases use `--ids all`. Allow about 4.2 GiB for these v1 inputs and another 1 GiB per run. See [the full comparison protocol](docs/validation.md#reproduce-the-comparison) to reproduce both search configurations.
+
+### Reproduce the projection in the figure
+
+```sh
+acta-drr fetch --ids 15 --data data/v1
+acta-drr fit --ids 15 --data data/v1 --out runs/figure
+acta-drr audit --ids 15 --data data/v1 --out runs/figure
+```
+
+Compare `runs/figure/015/drr.png` with `runs/figure/015/xray.png`. Both files retain the full detector frame. The figure above shows a closer crop from the expanded GPU run. The left panel is a surface rendering for visualisation. The DRR uses the underlying voxel densities.
 
 ### Run v2 tooth 0180, view 3
 
