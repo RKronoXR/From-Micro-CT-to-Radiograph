@@ -8,7 +8,7 @@
 
 *Source: [ACTA-DIRECT v1](https://doi.org/10.48338/VU01-WK8SQN), tooth 015, Ricardo Eugenio Gonzalez Valenzuela, Vrije Universiteit Amsterdam (2024), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Surface rendering, projection, cropping and contrast adjustment for display.*
 
-**Explore the images offline.** [Download the project ZIP](https://github.com/RKronoXR/From-Micro-CT-to-Radiograph/archive/refs/heads/main.zip), extract it and open `docs/index.html` in a browser. Rotate tooth 015, return to its fitted angle, then drag the divider across any of four real image pairs. Switch the lesion masks on and off to see the underlying anatomy. The English and Dutch viewer runs without Python or a server. [Viewer files and build instructions](docs/viewer.md).
+**Explore the images offline.** [Download the project ZIP](https://github.com/RKronoXR/From-Micro-CT-to-Radiograph/archive/refs/heads/main.zip), extract it and open `docs/index.html` in a browser. Rotate tooth 015, return to its fitted angle, then choose from ten real image pairs and drag the divider to compare them. Switch the lesion masks on and off to see the underlying anatomy. The English and Dutch viewer runs without Python or a server. [Viewer files and build instructions](docs/viewer.md).
 
 The radiograph stays fixed. The software simulates X-ray views of the scan, measures how well each view matches the radiograph and refines the best candidates. It uses the lesion mask only after registration. No training data, model weights, landmarks or manual radiograph labels are required.
 

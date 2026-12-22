@@ -6,7 +6,8 @@
   <title>From Micro-CT to Radiograph | ACTA AI-Lab</title>
   <meta name="description" content="Rotate a micro-CT scan and compare real dental radiographs with simulated projections of the same tooth. Explore the software, data and study from ACTA.">
   <meta name="author" content="Ricardo Gonzalez Valenzuela">
-  <meta name="theme-color" content="#040b4a">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="media/favicon.png">
   <link rel="stylesheet" href="page.css">
   <script defer src="mesh.js"></script>
@@ -97,7 +98,16 @@
    <p data-nl="Kies een element uit ACTA-DIRECT v1. Sleep de scheidingslijn om de echte röntgenfoto te vergelijken met de projectie van de micro-CT-scan.">Choose a tooth from ACTA-DIRECT v1. Drag the divider to compare the original radiograph with the projection computed from the micro-CT scan.</p>
    <h3 data-nl="Element">Tooth</h3>
    <div class="options" id="cases" role="group" aria-label="Tooth" data-label="Element">
-    <button aria-pressed="true">015</button><button aria-pressed="false">131</button><button aria-pressed="false">047</button><button aria-pressed="false">108</button>
+    <button aria-pressed="true">015</button>
+    <button aria-pressed="false">019</button>
+    <button aria-pressed="false">032</button>
+    <button aria-pressed="false">047</button>
+    <button aria-pressed="false">060</button>
+    <button aria-pressed="false">086</button>
+    <button aria-pressed="false">108</button>
+    <button aria-pressed="false">131</button>
+    <button aria-pressed="false">162</button>
+    <button aria-pressed="false">179</button>
    </div>
    <label class="switch"><input id="overlay" type="checkbox" checked><i></i><span data-nl="Toon de laesiemaskers">Show lesion masks</span></label>
    <div class="detail" aria-live="polite">
@@ -164,9 +174,9 @@ acta-drr demo --device cpu --out runs/demo</pre><button data-copy="commands" ari
    <button class="link" data-copy="citation"><svg><use href="#copy"/></svg><span data-nl="Kopieer referentie">Copy citation</span></button></div>
   </div>
   <div>
-   <h2 data-nl="Bronnen en contact">Credits &amp; contact</h2>
+   <h2 data-nl="Bronnen en code">Credits &amp; source code</h2>
    <p><strong>Ricardo E. Gonzalez Valenzuela</strong><br><span data-nl="Afdeling Orale Radiologie, ACTA">Department of Oral Radiology, ACTA</span></p>
-   <a class="link" href="mailto:r.e.gonzalezvalenzuela@acta.nl">r.e.gonzalezvalenzuela@acta.nl</a>
+   <a class="link" href="https://github.com/RKronoXR/From-Micro-CT-to-Radiograph"><span data-nl="Bekijk het project op GitHub">View project on GitHub</span><svg><use href="#out"/></svg></a>
    <p class="fine"><span data-nl="Beelden uit ACTA-DIRECT v1 van Ricardo Eugenio Gonzalez Valenzuela, Vrije Universiteit Amsterdam (2024). Bewerkingen omvatten de 3D-reconstructie, uitsneden, contrastaanpassingen, projecties en maskers.">Images from ACTA-DIRECT v1 by Ricardo Eugenio Gonzalez Valenzuela, Vrije Universiteit Amsterdam (2024). Adaptations include surface reconstruction, cropping, contrast adjustment, projection and overlays.</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
    <p class="fine" data-nl="De voorbeelden tonen een nieuwe implementatie voor onderzoek. De getoonde laesielocaties vereisen onafhankelijke beoordeling.">The examples use a new research implementation. The projected lesion locations require independent review.</p>
   </div>

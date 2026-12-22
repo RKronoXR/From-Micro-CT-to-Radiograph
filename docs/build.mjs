@@ -13,7 +13,15 @@ export function buildPage(extraStyles=''){
   for(const name of readdirSync(new URL('media/',import.meta.url))){
     if(/^\d{3}-(rx|drr|mask|slice|section)\.(webp|png)$/.test(name))files[name]=image(name);
   }
-  if(Object.keys(files).length!==20)throw Error('Missing images for the interactive viewer');
+  const chooser=source('index.html').split('id="cases"')[1].split('</div>')[0];
+  const ids=[...chooser.matchAll(/>(\d{3})<\/button>/g)].map(match=>match[1]);
+  if(!ids.length || new Set(ids).size!==ids.length)throw Error('Invalid tooth list');
+  for(const id of ids){
+    if(!source('page.js').includes("'"+id+"':"))throw Error('Missing case metadata for '+id);
+    for (const suffix of ['rx.webp','drr.webp','mask.png','slice.webp','section.png']){
+      if(!files[id+'-'+suffix])throw Error('Missing '+suffix+' for '+id);
+    }
+  }
   const css = extraStyles + '\n' + source('page.css');
   const viewer = source('page.js').replace('const viewerFiles = {};',()=> 'const viewerFiles = '+JSON.stringify(files)+';');
   const code=[source('mesh.js'),source('rotate.js'),viewer].join('\n');
