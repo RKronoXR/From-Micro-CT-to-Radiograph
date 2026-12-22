@@ -105,7 +105,7 @@ jumpMenu.onchange=()=>{location.hash=jumpMenu.value};
 function active(){
   const links=[...bar.children];
   const last=window.innerHeight+scrollY>=document.documentElement.scrollHeight-3;
-  const top=bar.parentElement.getBoundingClientRect().bottom+40;
+  const top=document.querySelector('header').offsetHeight+bar.parentElement.offsetHeight+40;
   const next=last?links.at(-1):links.reverse().find(link=>byId(link.hash.slice(1)).getBoundingClientRect().top<=top);
   if(!next||next.hasAttribute('aria-current'))return;
   for(const a of links)a.removeAttribute('aria-current');

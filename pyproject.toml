@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "acta-drr"
 dynamic = ["version"]
 description = "Fit ACTA-DIRECT micro-CT projections to single-tooth dental radiographs"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{name = "Ricardo Gonzalez Valenzuela"}]
 requires-python = ">=3.10"
 dependencies = [
